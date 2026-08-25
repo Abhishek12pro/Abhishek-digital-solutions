@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Panel | Abhishek Digital Solutions</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Poppins, sans-serif;
+            background: #f4f7fc;
+            color: #101828;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .admin-sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 250px;
+            height: 100vh;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #071d4a,
+                    #123c8c
+                );
+
+            color: white;
+            padding: 25px 15px;
+
+            z-index: 100;
+        }
+
+        .admin-logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .admin-logo-box {
+            width: 60px;
+            height: 60px;
+            margin: auto;
+
+            border-radius: 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: white;
+            color: #123c8c;
+
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .admin-logo h3 {
+            font-size: 14px;
+            margin: 12px 0 0;
+        }
+
+        .admin-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .admin-menu button {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: rgba(255,255,255,.75);
+
+            padding: 13px 15px;
+            border-radius: 10px;
+
+            text-align: left;
+            cursor: pointer;
+
+            font-family: inherit;
+            font-size: 12px;
+
+            transition: .3s;
+        }
+
+        .admin-menu button:hover,
+        .admin-menu button.active {
+            background: rgba(255,255,255,.15);
+            color: white;
+        }
+
+        .admin-menu i {
+            width: 22px;
+        }
+
+        .logout-btn {
+            margin-top: 25px !important;
+            background: rgba(217,45,32,.18) !important;
+            color: #fff !important;
+        }
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .admin-main {
+            margin-left: 250px;
+            min-height: 100vh;
+        }
+
+        .admin-header {
+            height: 75px;
+
+            background: white;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 30px;
+
+            border-bottom: 1px solid #e4e9f2;
+
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .admin-header h2 {
+            font-size: 18px;
+            margin: 0;
+        }
+
+        .admin-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 12px;
+        }
+
+        .admin-avatar {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #edf3ff;
+            color: #123c8c;
+        }
+
+        .admin-content {
+            padding: 30px;
+        }
+
+        /* =========================
+           STATS
+        ========================= */
+
+        .stats-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+
+            border-radius: 16px;
+
+            border: 1px solid #e4e9f2;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            transition: .3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 12px 30px rgba(0,0,0,.08);
+        }
+
+        .stat-card h3 {
+            margin: 0;
+            font-size: 25px;
+        }
+
+        .stat-card p {
+            margin: 5px 0 0;
+            color: #667085;
+            font-size: 11px;
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+
+            border-radius: 14px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: #edf3ff;
+            color: #123c8c;
+        }
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        .admin-section {
+            background: white;
+
+            border-radius: 18px;
+
+            border: 1px solid #e4e9f2;
+
+            padding: 25px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 20px;
+        }
+
+        .section-header h3 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .refresh-btn {
+            border: none;
+            background: #edf3ff;
+            color: #123c8c;
+
+            padding: 9px 14px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+        }
+
+        /* =========================
+           TABLE
+        ========================= */
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 750px;
+        }
+
+        th {
+            background: #f8fafc;
+            color: #667085;
+
+            font-size: 10px;
+
+            text-align: left;
+
+            padding: 13px;
+        }
+
+        td {
+            padding: 13px;
+
+            border-top:
+                1px solid #eef2f6;
+
+            font-size: 11px;
+        }
+
+        .user-photo {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            object-fit: cover;
+
+            background: #edf3ff;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status {
+            display: inline-block;
+
+            padding: 5px 10px;
+
+            border-radius: 20px;
+
+            font-size: 9px;
+
+            font-weight: 600;
+        }
+
+        .status.pending {
+            background: #fff4d6;
+            color: #a15c00;
+        }
+
+        .status.approved {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status.rejected {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 6px;
+        }
+
+        .action-buttons button {
+            border: none;
+
+            width: 32px;
+            height: 32px;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+        }
+
+        .approve-btn {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .reject-btn {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .delete-btn {
+            background: #f1f5f9;
+            color: #475467;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 50px 20px;
+            color: #667085;
+            font-size: 12px;
+        }
+
+        .empty-state i {
+            font-size: 40px;
+            color: #d0d5dd;
+            margin-bottom: 10px;
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        .mobile-menu-btn {
+            display: none;
+
+            border: none;
+            background: #edf3ff;
+            color: #123c8c;
+
+            width: 40px;
+            height: 40px;
+
+            border-radius: 10px;
+        }
+
+        @media(max-width: 1000px) {
+
+            .stats-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 750px) {
+
+            .admin-sidebar {
+                transform: translateX(-100%);
+                transition: .3s;
+            }
+
+            .admin-sidebar.show {
+                transform: translateX(0);
+            }
+
+            .admin-main {
+                margin-left: 0;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .admin-header {
+                padding: 0 15px;
+            }
+
+            .admin-content {
+                padding: 18px;
+            }
+
+        }
+
+        @media(max-width: 500px) {
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .admin-header h2 {
+                font-size: 15px;
+            }
+
+            .admin-user span {
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside class="admin-sidebar" id="sidebar">
+
+        <div class="admin-logo">
+
+            <div class="admin-logo-box">
+                ADS
+            </div>
+
+            <h3>
+                Abhishek Digital Solutions
+            </h3>
+
+        </div>
+
+
+        <nav class="admin-menu">
+
+            <button
+                class="active"
+                onclick="showSection('dashboard', this)">
+
+                <i class="fa-solid fa-chart-pie"></i>
+                Dashboard
+
+            </button>
+
+
+            <button
+                onclick="showSection('users', this)">
+
+                <i class="fa-solid fa-users"></i>
+                Users
+
+            </button>
+
+
+            <button
+                onclick="showSection('pending', this)">
+
+                <i class="fa-solid fa-user-clock"></i>
+                Pending Requests
+
+            </button>
+
+
+            <button
+                onclick="showSection('approved', this)">
+
+                <i class="fa-solid fa-user-check"></i>
+                Approved Users
+
+            </button>
+
+
+            <button
+                onclick="showSection('rejected', this)">
+
+                <i class="fa-solid fa-user-xmark"></i>
+                Rejected Users
+
+            </button>
+
+
+            <button
+                onclick="logoutAdmin()"
+                class="logout-btn">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Logout
+
+            </button>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="admin-main">
+
+
+        <!-- HEADER -->
+
+        <header class="admin-header">
+
+            <div style="display:flex;align-items:center;gap:12px;">
+
+                <button
+                    class="mobile-menu-btn"
+                    onclick="toggleSidebar()">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <h2 id="pageTitle">
+                    Admin Dashboard
+                </h2>
+
+            </div>
+
+
+            <div class="admin-user">
+
+                <span>
+                    Administrator
+                </span>
+
+                <div class="admin-avatar">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+
+        <div class="admin-content">
+
+
+            <!-- DASHBOARD -->
+
+            <section
+                id="dashboardSection"
+                class="admin-page-section">
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <div>
+                            <h3 id="totalUsers">0</h3>
+                            <p>Total Users</p>
+                        </div>
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div>
+                            <h3 id="pendingUsers">0</h3>
+                            <p>Pending Requests</p>
+                        </div>
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-user-clock"></i>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div>
+                            <h3 id="approvedUsers">0</h3>
+                            <p>Approved Users</p>
+                        </div>
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <div>
+                            <h3 id="rejectedUsers">0</h3>
+                            <p>Rejected Users</p>
+                        </div>
+
+                        <div class="stat-icon">
+                            <i class="fa-solid fa-user-xmark"></i>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Recent Users -->
+
+                <div class="admin-section">
+
+                    <div class="section-header">
+
+                        <h3>
+                            Recent Registration Requests
+                        </h3>
+
+                        <button
+                            class="refresh-btn"
+                            onclick="loadUsers()">
+
+                            <i class="fa-solid fa-rotate"></i>
+
+                        </button>
+
+                    </div>
+
+
+                    <div id="dashboardUsers"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ALL USERS -->
+
+            <section
+                id="usersSection"
+                class="admin-page-section"
+                style="display:none;">
+
+                <div class="admin-section">
+
+                    <div class="section-header">
+
+                        <h3>
+                            All Registered Users
+                        </h3>
+
+                        <button
+                            class="refresh-btn"
+                            onclick="loadUsers()">
+
+                            <i class="fa-solid fa-rotate"></i>
+
+                        </button>
+
+                    </div>
+
+                    <div id="allUsers"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PENDING -->
+
+            <section
+                id="pendingSection"
+                class="admin-page-section"
+                style="display:none;">
+
+                <div class="admin-section">
+
+                    <div class="section-header">
+
+                        <h3>
+                            Pending Registration Requests
+                        </h3>
+
+                    </div>
+
+                    <div id="pendingUsersList"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- APPROVED -->
+
+            <section
+                id="approvedSection"
+                class="admin-page-section"
+                style="display:none;">
+
+                <div class="admin-section">
+
+                    <div class="section-header">
+
+                        <h3>
+                            Approved Users
+                        </h3>
+
+                    </div>
+
+                    <div id="approvedUsersList"></div>
+
+                </div>
+
+            </section>
+
+
+            <!-- REJECTED -->
+
+            <section
+                id="rejectedSection"
+                class="admin-page-section"
+                style="display:none;">
+
+                <div class="admin-section">
+
+                    <div class="section-header">
+
+                        <h3>
+                            Rejected Users
+                        </h3>
+
+                    </div>
+
+                    <div id="rejectedUsersList"></div>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        /* =========================
+           ADMIN SECURITY
+        ========================== */
+
+        const adminSession =
+            JSON.parse(
+                sessionStorage.getItem(
+                    "adsAdminSession"
+                )
+            );
+
+
+        if (
+            !adminSession ||
+            adminSession.role !== "admin"
+        ) {
+
+            window.location.href =
+                "login.html";
+
+        }
+
+
+        /* =========================
+           GET USERS
+        ========================== */
+
+        function getUsers() {
+
+            return JSON.parse(
+                localStorage.getItem(
+                    "adsUsers"
+                )
+            ) || [];
+
+        }
+
+
+        /* =========================
+           SAVE USERS
+        ========================== */
+
+        function saveUsers(users) {
+
+            localStorage.setItem(
+                "adsUsers",
+                JSON.stringify(users)
+            );
+
+        }
+
+
+        /* =========================
+           LOAD USERS
+        ========================== */
+
+        function loadUsers() {
+
+            const users = getUsers();
+
+
+            const pending =
+                users.filter(
+                    user =>
+                        user.status === "pending"
+                ).length;
+
+
+            const approved =
+                users.filter(
+                    user =>
+                        user.status === "approved"
+                ).length;
+
+
+            const rejected =
+                users.filter(
+                    user =>
+                        user.status === "rejected"
+                ).length;
+
+
+            document.getElementById(
+                "totalUsers"
+            ).textContent =
+                users.length;
+
+
+            document.getElementById(
+                "pendingUsers"
+            ).textContent =
+                pending;
+
+
+            document.getElementById(
+                "approvedUsers"
+            ).textContent =
+                approved;
+
+
+            document.getElementById(
+                "rejectedUsers"
+            ).textContent =
+                rejected;
+
+
+            renderUsers(
+                "dashboardUsers",
+                users.slice(-5).reverse()
+            );
+
+
+            renderUsers(
+                "allUsers",
+                users
+            );
+
+
+            renderUsers(
+                "pendingUsersList",
+                users.filter(
+                    user =>
+                        user.status === "pending"
+                )
+            );
+
+
+            renderUsers(
+                "approvedUsersList",
+                users.filter(
+                    user =>
+                        user.status === "approved"
+                )
+            );
+
+
+            renderUsers(
+                "rejectedUsersList",
+                users.filter(
+                    user =>
+                        user.status === "rejected"
+                )
+            );
+
+        }
+
+
+        /* =========================
+           RENDER USERS
+        ========================== */
+
+        function renderUsers(
+            elementId,
+            users
+        ) {
+
+            const container =
+                document.getElementById(
+                    elementId
+                );
+
+
+            if (!users.length) {
+
+                container.innerHTML = `
+
+                    <div class="empty-state">
+
+                        <i class="fa-solid fa-users-slash"></i>
+
+                        <br>
+
+                        No users found.
+
+                    </div>
+
+                `;
+
+                return;
+            }
+
+
+            let html = `
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+
+                                <th>USER</th>
+                                <th>EMAIL</th>
+                                <th>PHONE</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+            `;
+
+
+            users.forEach(
+                function(user) {
+
+                    const photo =
+                        user.photo ||
+                        "";
+
+
+                    const photoHTML =
+                        photo
+                        ?
+                        `<img
+                            class="user-photo"
+                            src="${photo}"
+                            alt="User">`
+                        :
+                        `
+                        <div class="user-photo"
+                            style="
+                            display:flex;
+                            align-items:center;
+                            justify-content:center;
+                            color:#123c8c;">
+                            <i class="fa-solid fa-user"></i>
+                        </div>
+                        `;
+
+
+                    html += `
+
+                        <tr>
+
+                            <td>
+
+                                <div class="user-info">
+
+                                    ${photoHTML}
+
+                                    <strong>
+                                        ${escapeHTML(user.name)}
+                                    </strong>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+                                ${escapeHTML(user.email)}
+                            </td>
+
+
+                            <td>
+                                ${escapeHTML(user.phone)}
+                            </td>
+
+
+                            <td>
+
+                                <span
+                                    class="status ${user.status}">
+
+                                    ${user.status.toUpperCase()}
+
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <div class="action-buttons">
+
+                    `;
+
+
+                    if (
+                        user.status ===
+                        "pending"
+                    ) {
+
+                        html += `
+
+                            <button
+                                class="approve-btn"
+                                onclick="approveUser('${user.id}')"
+                                title="Approve">
+
+                                <i class="fa-solid fa-check"></i>
+
+                            </button>
+
+
+                            <button
+                                class="reject-btn"
+                                onclick="rejectUser('${user.id}')"
+                                title="Reject">
+
+                                <i class="fa-solid fa-xmark"></i>
+
+                            </button>
+
+                        `;
+
+                    }
+
+
+                    if (
+                        user.status ===
+                        "rejected"
+                    ) {
+
+                        html += `
+
+                            <button
+                                class="approve-btn"
+                                onclick="approveUser('${user.id}')"
+                                title="Approve">
+
+                                <i class="fa-solid fa-check"></i>
+
+                            </button>
+
+                        `;
+
+                    }
+
+
+                    html += `
+
+                            <button
+                                class="delete-btn"
+                                onclick="deleteUser('${user.id}')"
+                                title="Delete">
+
+                                <i class="fa-solid fa-trash"></i>
+
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                    `;
+
+                }
+            );
+
+
+            html += `
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            `;
+
+
+            container.innerHTML =
+                html;
+
+        }
+
+
+        /* =========================
+           APPROVE
+        ========================== */
+
+        function approveUser(id) {
+
+            const users = getUsers();
+
+
+            const user =
+                users.find(
+                    item =>
+                        item.id === id
+                );
+
+
+            if (!user) return;
+
+
+            user.status =
+                "approved";
+
+
+            user.approvedAt =
+                new Date().toISOString();
+
+
+            saveUsers(users);
+
+            loadUsers();
+
+
+            alert(
+                user.name +
+                " has been approved successfully."
+            );
+
+        }
+
+
+        /* =========================
+           REJECT
+        ========================== */
+
+        function rejectUser(id) {
+
+            const users = getUsers();
+
+
+            const user =
+                users.find(
+                    item =>
+                        item.id === id
+                );
+
+
+            if (!user) return;
+
+
+            const confirmReject =
+                confirm(
+                    "Reject " +
+                    user.name +
+                    "'s registration?"
+                );
+
+
+            if (!confirmReject) {
+                return;
+            }
+
+
+            user.status =
+                "rejected";
+
+
+            saveUsers(users);
+
+            loadUsers();
+
+
+            alert(
+                user.name +
+                " has been rejected."
+            );
+
+        }
+
+
+        /* =========================
+           DELETE
+        ========================== */
+
+        function deleteUser(id) {
+
+            const users = getUsers();
+
+
+            const user =
+                users.find(
+                    item =>
+                        item.id === id
+                );
+
+
+            if (!user) return;
+
+
+            const confirmed =
+                confirm(
+                    "Delete " +
+                    user.name +
+                    " permanently?"
+                );
+
+
+            if (!confirmed) {
+                return;
+            }
+
+
+            const newUsers =
+                users.filter(
+                    item =>
+                        item.id !== id
+                );
+
+
+            saveUsers(newUsers);
+
+            loadUsers();
+
+        }
+
+
+        /* =========================
+           HTML SECURITY
+        ========================== */
+
+        function escapeHTML(value) {
+
+            return String(value)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+        /* =========================
+           SECTION SWITCH
+        ========================== */
+
+        function showSection(
+            section,
+            button
+        ) {
+
+            document
+                .querySelectorAll(
+                    ".admin-page-section"
+                )
+                .forEach(
+                    element =>
+                        element.style.display =
+                            "none"
+                );
+
+
+            document
+                .querySelectorAll(
+                    ".admin-menu button"
+                )
+                .forEach(
+                    item =>
+                        item.classList.remove(
+                            "active"
+                        )
+                );
+
+
+            document.getElementById(
+                section + "Section"
+            ).style.display =
+                "block";
+
+
+            button.classList.add(
+                "active"
+            );
+
+
+            const titles = {
+
+                dashboard:
+                    "Admin Dashboard",
+
+                users:
+                    "All Users",
+
+                pending:
+                    "Pending Requests",
+
+                approved:
+                    "Approved Users",
+
+                rejected:
+                    "Rejected Users"
+
+            };
+
+
+            document.getElementById(
+                "pageTitle"
+            ).textContent =
+                titles[section];
+
+
+            document.getElementById(
+                "sidebar"
+            ).classList.remove(
+                "show"
+            );
+
+        }
+
+
+        /* =========================
+           MOBILE SIDEBAR
+        ========================== */
+
+        function toggleSidebar() {
+
+            document.getElementById(
+                "sidebar"
+            ).classList.toggle(
+                "show"
+            );
+
+        }
+
+
+        /* =========================
+           LOGOUT
+        ========================== */
+
+        function logoutAdmin() {
+
+            sessionStorage.removeItem(
+                "adsAdminSession"
+            );
+
+
+            window.location.href =
+                "login.html";
+
+        }
+
+
+        /* =========================
+           START
+        ========================== */
+
+        loadUsers();
+
+    </script>
+
+</body>
+
+</html>

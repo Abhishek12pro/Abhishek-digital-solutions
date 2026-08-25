@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login | Abhishek Digital Solutions</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+        /* ================================
+           LOGIN PAGE
+        ================================= */
+
+        .login-page {
+            min-height: 100vh;
+            background:
+                linear-gradient(135deg,
+                    #071d4a,
+                    #123c8c);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 30px 15px;
+
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        /* ================================
+           BACKGROUND ANIMATION
+        ================================= */
+
+        .login-bg span {
+            position: absolute;
+
+            width: 80px;
+            height: 80px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            animation:
+                loginFloat 12s linear infinite;
+        }
+
+
+        .login-bg span:nth-child(1) {
+            left: 5%;
+            bottom: -100px;
+            width: 150px;
+            height: 150px;
+        }
+
+        .login-bg span:nth-child(2) {
+            left: 30%;
+            bottom: -80px;
+            width: 70px;
+            height: 70px;
+            animation-duration: 9s;
+        }
+
+        .login-bg span:nth-child(3) {
+            left: 70%;
+            bottom: -100px;
+            width: 180px;
+            height: 180px;
+            animation-duration: 15s;
+        }
+
+        .login-bg span:nth-child(4) {
+            left: 90%;
+            bottom: -70px;
+            width: 60px;
+            height: 60px;
+            animation-duration: 10s;
+        }
+
+
+        @keyframes loginFloat {
+
+            0% {
+                transform:
+                    translateY(0) rotate(0deg);
+
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            80% {
+                opacity: 1;
+            }
+
+            100% {
+                transform:
+                    translateY(-120vh) rotate(360deg);
+
+                opacity: 0;
+            }
+        }
+
+
+        /* ================================
+           LOGIN CARD
+        ================================= */
+
+        .login-container {
+            width: 100%;
+            max-width: 450px;
+
+            position: relative;
+            z-index: 10;
+        }
+
+
+        .login-card {
+
+            background:
+                rgba(255, 255, 255, 0.98);
+
+            border-radius: 30px;
+
+            padding: 38px;
+
+            box-shadow:
+                0 30px 80px rgba(0, 0, 0, 0.30);
+
+            animation:
+                loginCardIn 0.8s ease;
+        }
+
+
+        @keyframes loginCardIn {
+
+            from {
+                opacity: 0;
+                transform:
+                    translateY(50px) scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform:
+                    translateY(0) scale(1);
+            }
+        }
+
+
+        /* ================================
+           LOGO
+        ================================= */
+
+        .login-logo {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+
+        .login-logo-box {
+
+            width: 75px;
+            height: 75px;
+
+            margin: auto;
+
+            border-radius: 22px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(135deg,
+                    #123c8c,
+                    #071d4a);
+
+            color: white;
+
+            font-size: 23px;
+            font-weight: 800;
+
+            box-shadow:
+                0 12px 30px rgba(18, 60, 140, 0.3);
+
+            animation:
+                loginLogo 3s infinite ease-in-out;
+        }
+
+
+        @keyframes loginLogo {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+
+        .login-title {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+
+        .login-title h1 {
+            font-size: 27px;
+            color: #101828;
+        }
+
+
+        .login-title p {
+            font-size: 12px;
+            color: #667085;
+            margin-top: 5px;
+        }
+
+
+        /* ================================
+           LOGIN TYPE
+        ================================= */
+
+        .login-type {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr 1fr;
+
+            gap: 10px;
+
+            margin-bottom: 25px;
+        }
+
+
+        .login-type button {
+
+            border:
+                1px solid #e4e9f2;
+
+            background: white;
+
+            padding: 12px;
+
+            border-radius: 12px;
+
+            color: #667085;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+        }
+
+
+        .login-type button i {
+            margin-right: 5px;
+        }
+
+
+        .login-type button.active {
+
+            background: #123c8c;
+
+            color: white;
+
+            border-color: #123c8c;
+
+        }
+
+
+        /* ================================
+           INPUT
+        ================================= */
+
+        .login-input {
+
+            position: relative;
+
+            margin-bottom: 20px;
+        }
+
+
+        .login-input>i {
+
+            position: absolute;
+
+            left: 15px;
+
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            color: #123c8c;
+
+            font-size: 14px;
+
+            z-index: 2;
+        }
+
+
+        .login-input input {
+
+            width: 100%;
+
+            height: 55px;
+
+            border:
+                1px solid #e4e9f2;
+
+            border-radius: 12px;
+
+            outline: none;
+
+            padding:
+                18px 45px 5px;
+
+            font-size: 13px;
+
+            transition: 0.3s;
+        }
+
+
+        .login-input input:focus {
+
+            border-color: #123c8c;
+
+            box-shadow:
+                0 0 0 3px rgba(18, 60, 140, 0.08);
+        }
+
+
+        .login-input label {
+
+            position: absolute;
+
+            left: 45px;
+            top: 18px;
+
+            font-size: 13px;
+
+            color: #667085;
+
+            pointer-events: none;
+
+            background: white;
+
+            padding: 0 4px;
+
+            transition: 0.3s;
+        }
+
+
+        .login-input input:focus+label,
+        .login-input input:not(:placeholder-shown)+label {
+
+            top: -8px;
+
+            font-size: 10px;
+
+            color: #123c8c;
+        }
+
+
+        /* ================================
+           PASSWORD BUTTON
+        ================================= */
+
+        .login-password-btn {
+
+            position: absolute;
+
+            right: 14px;
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            color: #667085;
+
+        }
+
+
+        .login-password-btn:hover {
+            color: #123c8c;
+        }
+
+
+        /* ================================
+           REMEMBER
+        ================================= */
+
+        .login-options {
+
+            display: flex;
+
+            justify-content:
+                space-between;
+
+            align-items: center;
+
+            margin-bottom: 20px;
+
+            font-size: 11px;
+        }
+
+
+        .remember {
+
+            display: flex;
+
+            gap: 6px;
+
+            align-items: center;
+
+            color: #667085;
+        }
+
+
+        .forgot-password {
+
+            color: #123c8c;
+
+            font-weight: 600;
+
+        }
+
+
+        /* ================================
+           SUBMIT
+        ================================= */
+
+        .login-submit {
+
+            width: 100%;
+
+            border: none;
+
+            padding: 15px;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(135deg,
+                    #123c8c,
+                    #071d4a);
+
+            color: white;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 10px;
+
+            box-shadow:
+                0 10px 25px rgba(18, 60, 140, 0.25);
+
+            transition: 0.3s;
+        }
+
+
+        .login-submit:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 15px 30px rgba(18, 60, 140, 0.35);
+        }
+
+
+        /* ================================
+           MESSAGE
+        ================================= */
+
+        .login-message {
+
+            text-align: center;
+
+            font-size: 12px;
+
+            min-height: 20px;
+
+            margin-top: 15px;
+        }
+
+
+        .login-message.error {
+            color: #d92d20;
+        }
+
+
+        .login-message.success {
+            color: #16803c;
+        }
+
+
+        /* ================================
+           REGISTER
+        ================================= */
+
+        .register-link {
+
+            text-align: center;
+
+            border-top:
+                1px solid #e4e9f2;
+
+            margin-top: 25px;
+
+            padding-top: 20px;
+
+            font-size: 12px;
+
+            color: #667085;
+        }
+
+
+        .register-link a {
+
+            color: #123c8c;
+
+            font-weight: 700;
+        }
+
+
+        .back-home {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 7px;
+
+            margin-top: 18px;
+
+            color: #667085;
+
+            font-size: 11px;
+        }
+
+
+        .back-home:hover {
+            color: #123c8c;
+        }
+
+
+        @media (max-width: 500px) {
+
+            .login-card {
+                padding: 28px 18px;
+                border-radius: 22px;
+            }
+
+            .login-title h1 {
+                font-size: 24px;
+            }
+
+        }
+    </style>
+
+</head>
+
+
+<body class="login-page">
+
+
+    <!-- Animated Background -->
+
+    <div class="login-bg">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+
+    <!-- Login Container -->
+
+    <main class="login-container">
+
+        <div class="login-card">
+
+
+            <!-- Logo -->
+
+            <div class="login-logo">
+
+                <div class="login-logo-box">
+                    ADS
+                </div>
+
+            </div>
+
+
+            <!-- Heading -->
+
+            <div class="login-title">
+
+                <h1>Welcome Back</h1>
+
+                <p>
+                    Login to Abhishek Digital Solutions
+                </p>
+
+            </div>
+
+
+            <!-- Login Type -->
+
+            <div class="login-type">
+
+                <button type="button" id="userLoginBtn" class="active">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    User Login
+
+                </button>
+
+
+                <button type="button" id="adminLoginBtn">
+
+                    <i class="fa-solid fa-user-shield"></i>
+
+                    Admin Login
+
+                </button>
+                <!-- ADMIN DEMO CREDENTIALS -->
+
+                <div class="admin-credentials" id="adminCredentials">
+
+                    <div class="credentials-title">
+                        <i class="fa-solid fa-circle-info"></i>
+                        Admin Demo Login
+                    </div>
+
+                    <div class="credential-row">
+                        <span>
+                            <i class="fa-solid fa-envelope"></i>
+                            Email
+                        </span>
+
+                        <strong>
+                            admin@abhisekdigitalsolutions.com
+                        </strong>
+                    </div>
+
+                    <div class="credential-row">
+                        <span>
+                            <i class="fa-solid fa-lock"></i>
+                            Password
+                        </span>
+
+                        <strong>
+                            Admin@123
+                        </strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Login Form -->
+
+            <form id="loginForm">
+
+
+                <!-- Email -->
+
+                <div class="login-input">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input type="email" id="loginEmail" placeholder=" " required>
+
+                    <label>Email Address</label>
+
+                </div>
+
+
+                <!-- Password -->
+
+                <div class="login-input">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input type="password" id="loginPassword" placeholder=" " required>
+
+                    <label>Password</label>
+
+
+                    <button type="button" class="login-password-btn" id="passwordToggle">
+
+                        <i class="fa-solid fa-eye"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- Options -->
+
+                <div class="login-options">
+
+                    <label class="remember">
+
+                        <input type="checkbox" id="rememberMe">
+
+                        Remember Me
+
+                    </label>
+
+
+                    <a href="#" class="forgot-password" id="forgotPassword">
+
+                        Forgot Password?
+
+                    </a>
+
+                </div>
+
+
+                <!-- Submit -->
+
+                <button type="submit" class="login-submit">
+
+                    <span id="loginButtonText">
+                        Login
+                    </span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+
+                <!-- Message -->
+
+                <div id="loginMessage" class="login-message">
+                </div>
+
+            </form>
+
+
+            <!-- Register -->
+
+            <div class="register-link">
+
+                Don't have an account?
+
+                <a href="register.html">
+                    Create Account
+                </a>
+
+            </div>
+
+
+            <!-- Home -->
+
+            <a href="index.html" class="back-home">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Website
+
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        /* =================================
+           ELEMENTS
+        ================================= */
+
+        const userLoginBtn =
+            document.getElementById(
+                "userLoginBtn"
+            );
+
+        const adminLoginBtn =
+            document.getElementById(
+                "adminLoginBtn"
+            );
+
+        const loginForm =
+            document.getElementById(
+                "loginForm"
+            );
+
+        const loginMessage =
+            document.getElementById(
+                "loginMessage"
+            );
+
+        const loginButtonText =
+            document.getElementById(
+                "loginButtonText"
+            );
+
+
+        let loginType = "user";
+
+
+        /* =================================
+           LOGIN TYPE
+        ================================= */
+
+        userLoginBtn.addEventListener(
+            "click",
+            function () {
+
+                loginType = "user";
+
+                userLoginBtn.classList.add(
+                    "active"
+                );
+
+                adminLoginBtn.classList.remove(
+                    "active"
+                );
+
+                loginButtonText.textContent =
+                    "User Login";
+
+            }
+        );
+
+
+        adminLoginBtn.addEventListener(
+            "click",
+            function () {
+
+                loginType = "admin";
+
+                adminLoginBtn.classList.add(
+                    "active"
+                );
+
+                userLoginBtn.classList.remove(
+                    "active"
+                );
+
+                loginButtonText.textContent =
+                    "Admin Login";
+
+            }
+        );
+
+
+        /* =================================
+           PASSWORD SHOW / HIDE
+        ================================= */
+
+        const passwordToggle =
+            document.getElementById(
+                "passwordToggle"
+            );
+
+        const password =
+            document.getElementById(
+                "loginPassword"
+            );
+
+
+        passwordToggle.addEventListener(
+            "click",
+            function () {
+
+                const icon =
+                    this.querySelector("i");
+
+
+                if (
+                    password.type ===
+                    "password"
+                ) {
+
+                    password.type = "text";
+
+                    icon.classList.remove(
+                        "fa-eye"
+                    );
+
+                    icon.classList.add(
+                        "fa-eye-slash"
+                    );
+
+                } else {
+
+                    password.type = "password";
+
+                    icon.classList.remove(
+                        "fa-eye-slash"
+                    );
+
+                    icon.classList.add(
+                        "fa-eye"
+                    );
+
+                }
+
+            }
+        );
+
+
+        /* =================================
+           LOGIN
+        ================================= */
+
+        loginForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                const email =
+                    document.getElementById(
+                        "loginEmail"
+                    ).value.trim();
+
+
+                const passwordValue =
+                    document.getElementById(
+                        "loginPassword"
+                    ).value;
+
+
+                loginMessage.textContent =
+                    "";
+
+                loginMessage.className =
+                    "login-message";
+
+
+                /* =========================
+                   ADMIN LOGIN
+                ========================= */
+
+                if (loginType === "admin") {
+
+                    /*
+                       TEMPORARY ADMIN LOGIN
+
+                       We will move this into
+                       the proper Admin Panel
+                       security system later.
+                    */
+
+                    const ADMIN_EMAIL =
+                        "admin@abhisekdigitalsolutions.com";
+
+                    const ADMIN_PASSWORD =
+                        "Admin@123";
+
+
+                    if (
+                        email === ADMIN_EMAIL &&
+                        passwordValue ===
+                        ADMIN_PASSWORD
+                    ) {
+
+                        const adminSession = {
+
+                            role: "admin",
+
+                            email: email,
+
+                            loginTime:
+                                new Date()
+                                    .toISOString()
+
+                        };
+
+
+                        sessionStorage.setItem(
+                            "adsAdminSession",
+                            JSON.stringify(
+                                adminSession
+                            )
+                        );
+
+
+                        loginMessage.textContent =
+                            "Admin login successful. Redirecting...";
+
+                        loginMessage.classList.add(
+                            "success"
+                        );
+
+
+                        setTimeout(
+                            function () {
+
+                                window.location.href =
+                                    "admin.html";
+
+                            },
+                            1000
+                        );
+
+
+                    } else {
+
+                        loginMessage.textContent =
+                            "Invalid admin email or password.";
+
+                        loginMessage.classList.add(
+                            "error"
+                        );
+
+                    }
+
+
+                    return;
+
+                }
+
+
+                /* =========================
+                   USER LOGIN
+                ========================= */
+
+                const users =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "adsUsers"
+                        )
+                    ) || [];
+
+
+                const user =
+                    users.find(
+                        item =>
+                            item.email.toLowerCase() ===
+                            email.toLowerCase() &&
+                            item.password ===
+                            passwordValue
+                    );
+
+
+                if (!user) {
+
+                    loginMessage.textContent =
+                        "Invalid email or password.";
+
+                    loginMessage.classList.add(
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                /* =========================
+                   USER STATUS
+                ========================= */
+
+                if (user.status === "pending") {
+
+                    loginMessage.textContent =
+                        "Your registration is still pending admin approval.";
+
+                    loginMessage.classList.add(
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                if (user.status === "rejected") {
+
+                    loginMessage.textContent =
+                        "Your registration was rejected by admin.";
+
+                    loginMessage.classList.add(
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                if (user.status !== "approved") {
+
+                    loginMessage.textContent =
+                        "Your account is not active.";
+
+                    loginMessage.classList.add(
+                        "error"
+                    );
+
+                    return;
+
+                }
+
+
+                /* =========================
+                   USER SESSION
+                ========================= */
+
+                const userSession = {
+
+                    id: user.id,
+
+                    role: "user",
+
+                    loginTime:
+                        new Date()
+                            .toISOString()
+
+                };
+
+
+                sessionStorage.setItem(
+                    "adsUserSession",
+                    JSON.stringify(
+                        userSession
+                    )
+                );
+
+
+                /* Remember Me */
+
+                if (
+                    document.getElementById(
+                        "rememberMe"
+                    ).checked
+                ) {
+
+                    localStorage.setItem(
+                        "adsRememberEmail",
+                        email
+                    );
+
+                } else {
+
+                    localStorage.removeItem(
+                        "adsRememberEmail"
+                    );
+
+                }
+
+
+                loginMessage.textContent =
+                    "Login successful. Redirecting...";
+
+                loginMessage.classList.add(
+                    "success"
+                );
+
+
+                setTimeout(
+                    function () {
+
+                        window.location.href =
+                            "dashboard.html";
+
+                    },
+                    1000
+                );
+
+            }
+        );
+
+
+        /* =================================
+           REMEMBERED EMAIL
+        ================================= */
+
+        const rememberedEmail =
+            localStorage.getItem(
+                "adsRememberEmail"
+            );
+
+
+        if (rememberedEmail) {
+
+            document.getElementById(
+                "loginEmail"
+            ).value =
+                rememberedEmail;
+
+            document.getElementById(
+                "rememberMe"
+            ).checked = true;
+
+        }
+
+
+        /* =================================
+           FORGOT PASSWORD
+        ================================= */
+
+        document.getElementById(
+            "forgotPassword"
+        ).addEventListener(
+            "click",
+            function (event) {
+
+                event.preventDefault();
+
+                alert(
+                    "Password reset system will be added with the Admin Panel."
+                );
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>

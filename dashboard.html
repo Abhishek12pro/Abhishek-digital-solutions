@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>User Dashboard | Abhishek Digital Solutions</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Poppins, sans-serif;
+            background: #f4f7fc;
+            color: #101828;
+        }
+
+        /* =========================
+           SIDEBAR
+        ========================= */
+
+        .user-sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+
+            width: 250px;
+            height: 100vh;
+
+            background:
+                linear-gradient(
+                    180deg,
+                    #071d4a,
+                    #123c8c
+                );
+
+            color: white;
+
+            padding: 25px 15px;
+
+            z-index: 100;
+
+            transition: .3s;
+        }
+
+        .user-logo {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .user-logo-box {
+            width: 60px;
+            height: 60px;
+
+            margin: auto;
+
+            border-radius: 18px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: white;
+            color: #123c8c;
+
+            font-weight: 800;
+            font-size: 18px;
+        }
+
+        .user-logo h3 {
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .user-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .user-menu button {
+            width: 100%;
+
+            border: none;
+
+            background: transparent;
+
+            color: rgba(255,255,255,.75);
+
+            padding: 13px 15px;
+
+            border-radius: 10px;
+
+            text-align: left;
+
+            font-family: inherit;
+            font-size: 12px;
+
+            cursor: pointer;
+
+            transition: .3s;
+        }
+
+        .user-menu button:hover,
+        .user-menu button.active {
+            background:
+                rgba(255,255,255,.15);
+
+            color: white;
+        }
+
+        .user-menu i {
+            width: 22px;
+        }
+
+        .logout {
+            margin-top: 20px !important;
+
+            background:
+                rgba(217,45,32,.18) !important;
+
+            color: white !important;
+        }
+
+
+        /* =========================
+           MAIN
+        ========================= */
+
+        .user-main {
+            margin-left: 250px;
+
+            min-height: 100vh;
+        }
+
+        .user-header {
+            height: 75px;
+
+            background: white;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 30px;
+
+            border-bottom:
+                1px solid #e4e9f2;
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 50;
+        }
+
+        .user-header h2 {
+            margin: 0;
+
+            font-size: 18px;
+        }
+
+        .header-user {
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 12px;
+        }
+
+        .header-avatar {
+            width: 38px;
+            height: 38px;
+
+            border-radius: 50%;
+
+            overflow: hidden;
+
+            background: #edf3ff;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #123c8c;
+        }
+
+        .header-avatar img {
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+        .user-content {
+            padding: 30px;
+        }
+
+
+        /* =========================
+           WELCOME
+        ========================= */
+
+        .welcome-card {
+
+            position: relative;
+
+            overflow: hidden;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #123c8c,
+                    #071d4a
+                );
+
+            color: white;
+
+            border-radius: 20px;
+
+            padding: 30px;
+
+            margin-bottom: 25px;
+
+            animation:
+                welcomeIn .7s ease;
+        }
+
+        @keyframes welcomeIn {
+
+            from {
+                opacity: 0;
+                transform:
+                    translateY(25px);
+            }
+
+            to {
+                opacity: 1;
+                transform:
+                    translateY(0);
+            }
+        }
+
+        .welcome-card::before {
+            content: "";
+
+            position: absolute;
+
+            width: 180px;
+            height: 180px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255,255,255,.08);
+
+            right: -50px;
+            top: -60px;
+
+            animation:
+                welcomeFloat 5s infinite ease-in-out;
+        }
+
+        @keyframes welcomeFloat {
+
+            0%,
+            100% {
+                transform:
+                    translateY(0);
+            }
+
+            50% {
+                transform:
+                    translateY(15px);
+            }
+        }
+
+        .welcome-card h1 {
+            margin: 0;
+
+            font-size: 25px;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+        .welcome-card p {
+            margin-top: 8px;
+
+            font-size: 12px;
+
+            opacity: .85;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        /* =========================
+           CARDS
+        ========================= */
+
+        .dashboard-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+
+            margin-bottom: 25px;
+        }
+
+        .dashboard-card {
+
+            background: white;
+
+            border:
+                1px solid #e4e9f2;
+
+            border-radius: 16px;
+
+            padding: 22px;
+
+            transition: .3s;
+        }
+
+        .dashboard-card:hover {
+
+            transform:
+                translateY(-5px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(0,0,0,.08);
+        }
+
+        .dashboard-card-icon {
+
+            width: 45px;
+            height: 45px;
+
+            border-radius: 13px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            background: #edf3ff;
+
+            color: #123c8c;
+
+            margin-bottom: 15px;
+        }
+
+        .dashboard-card h3 {
+            margin: 0;
+
+            font-size: 15px;
+        }
+
+        .dashboard-card p {
+
+            margin-top: 5px;
+
+            color: #667085;
+
+            font-size: 10px;
+        }
+
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        .dashboard-section {
+
+            background: white;
+
+            border:
+                1px solid #e4e9f2;
+
+            border-radius: 18px;
+
+            padding: 25px;
+
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            margin-bottom: 20px;
+        }
+
+        .section-title h3 {
+
+            margin: 0;
+
+            font-size: 16px;
+        }
+
+
+        /* =========================
+           PROFILE
+        ========================= */
+
+        .profile-layout {
+
+            display: grid;
+
+            grid-template-columns:
+                180px 1fr;
+
+            gap: 30px;
+
+            align-items: start;
+        }
+
+        .profile-photo-area {
+
+            text-align: center;
+        }
+
+        .profile-photo {
+
+            width: 130px;
+            height: 130px;
+
+            margin: auto;
+
+            border-radius: 50%;
+
+            overflow: hidden;
+
+            background: #edf3ff;
+
+            border:
+                4px solid #123c8c;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            color: #123c8c;
+
+            font-size: 45px;
+        }
+
+        .profile-photo img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+        .profile-photo-area h4 {
+
+            margin: 12px 0 3px;
+
+            font-size: 14px;
+        }
+
+        .profile-photo-area p {
+
+            margin: 0;
+
+            color: #667085;
+
+            font-size: 10px;
+        }
+
+        .details-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 15px;
+        }
+
+        .detail-item {
+
+            padding: 14px;
+
+            border-radius: 10px;
+
+            background: #f8fafc;
+        }
+
+        .detail-item span {
+
+            display: block;
+
+            color: #667085;
+
+            font-size: 9px;
+
+            margin-bottom: 5px;
+        }
+
+        .detail-item strong {
+
+            font-size: 11px;
+
+            word-break: break-word;
+        }
+
+
+        /* =========================
+           EDIT FORM
+        ========================= */
+
+        .edit-form {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, 1fr);
+
+            gap: 18px;
+        }
+
+        .form-group {
+
+            position: relative;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+
+            display: block;
+
+            font-size: 10px;
+
+            color: #667085;
+
+            margin-bottom: 6px;
+        }
+
+        .form-group input {
+
+            width: 100%;
+
+            height: 45px;
+
+            border:
+                1px solid #e4e9f2;
+
+            border-radius: 9px;
+
+            padding: 0 12px;
+
+            outline: none;
+
+            font-family: inherit;
+
+            font-size: 11px;
+        }
+
+        .form-group input:focus {
+
+            border-color:
+                #123c8c;
+        }
+
+        .save-btn {
+
+            border: none;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #123c8c,
+                    #071d4a
+                );
+
+            color: white;
+
+            padding: 12px 22px;
+
+            border-radius: 25px;
+
+            font-family: inherit;
+
+            font-size: 11px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+        }
+
+        .form-message {
+
+            grid-column:
+                1 / -1;
+
+            font-size: 11px;
+        }
+
+        .success {
+            color: #15803d;
+        }
+
+        .error {
+            color: #b91c1c;
+        }
+
+
+        /* =========================
+           STATUS
+        ========================= */
+
+        .account-status {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 6px;
+
+            padding: 7px 13px;
+
+            background: #dcfce7;
+
+            color: #15803d;
+
+            border-radius: 20px;
+
+            font-size: 10px;
+
+            font-weight: 600;
+        }
+
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        .mobile-menu {
+
+            display: none;
+
+            border: none;
+
+            width: 40px;
+            height: 40px;
+
+            border-radius: 9px;
+
+            background: #edf3ff;
+
+            color: #123c8c;
+        }
+
+        @media(max-width: 950px) {
+
+            .dashboard-grid {
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+        }
+
+        @media(max-width: 750px) {
+
+            .user-sidebar {
+
+                transform:
+                    translateX(-100%);
+            }
+
+            .user-sidebar.show {
+
+                transform:
+                    translateX(0);
+            }
+
+            .user-main {
+
+                margin-left: 0;
+            }
+
+            .mobile-menu {
+
+                display: block;
+            }
+
+            .user-header {
+
+                padding: 0 15px;
+            }
+
+            .user-content {
+
+                padding: 18px;
+            }
+
+            .profile-layout {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media(max-width: 550px) {
+
+            .dashboard-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .details-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .edit-form {
+
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full {
+
+                grid-column: auto;
+            }
+
+            .header-user span {
+
+                display: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================
+         SIDEBAR
+    ========================== -->
+
+    <aside
+        class="user-sidebar"
+        id="sidebar">
+
+        <div class="user-logo">
+
+            <div class="user-logo-box">
+                ADS
+            </div>
+
+            <h3>
+                Abhishek Digital Solutions
+            </h3>
+
+        </div>
+
+
+        <nav class="user-menu">
+
+            <button
+                class="active"
+                onclick="showSection('home',this)">
+
+                <i class="fa-solid fa-house"></i>
+
+                Dashboard
+
+            </button>
+
+
+            <button
+                onclick="showSection('profile',this)">
+
+                <i class="fa-solid fa-user"></i>
+
+                My Profile
+
+            </button>
+
+
+            <button
+                onclick="showSection('edit',this)">
+
+                <i class="fa-solid fa-user-pen"></i>
+
+                Edit Profile
+
+            </button>
+
+
+            <button
+                onclick="showSection('password',this)">
+
+                <i class="fa-solid fa-lock"></i>
+
+                Change Password
+
+            </button>
+
+
+            <button
+                onclick="logoutUser()"
+                class="logout">
+
+                <i class="fa-solid fa-right-from-bracket"></i>
+
+                Logout
+
+            </button>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- =========================
+         MAIN
+    ========================== -->
+
+    <main class="user-main">
+
+
+        <!-- HEADER -->
+
+        <header class="user-header">
+
+            <div
+                style="
+                display:flex;
+                align-items:center;
+                gap:12px;">
+
+                <button
+                    class="mobile-menu"
+                    onclick="toggleSidebar()">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+                <h2 id="pageTitle">
+                    User Dashboard
+                </h2>
+
+            </div>
+
+
+            <div class="header-user">
+
+                <span id="headerName">
+                    User
+                </span>
+
+                <div
+                    class="header-avatar"
+                    id="headerAvatar">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+
+        <div class="user-content">
+
+
+            <!-- =====================
+                 HOME
+            ====================== -->
+
+            <section
+                id="homeSection"
+                class="user-section">
+
+
+                <div class="welcome-card">
+
+                    <h1>
+                        Welcome,
+                        <span id="welcomeName">
+                            User
+                        </span>
+                        👋
+                    </h1>
+
+                    <p>
+                        Welcome to your
+                        Abhishek Digital Solutions
+                        account dashboard.
+                    </p>
+
+                </div>
+
+
+                <div class="dashboard-grid">
+
+
+                    <div class="dashboard-card">
+
+                        <div class="dashboard-card-icon">
+
+                            <i class="fa-solid fa-user-check"></i>
+
+                        </div>
+
+                        <h3>
+                            Account Approved
+                        </h3>
+
+                        <p>
+                            Your account is active.
+                        </p>
+
+                    </div>
+
+
+                    <div class="dashboard-card">
+
+                        <div class="dashboard-card-icon">
+
+                            <i class="fa-solid fa-id-card"></i>
+
+                        </div>
+
+                        <h3>
+                            Profile
+                        </h3>
+
+                        <p>
+                            Keep your profile updated.
+                        </p>
+
+                    </div>
+
+
+                    <div class="dashboard-card">
+
+                        <div class="dashboard-card-icon">
+
+                            <i class="fa-solid fa-shield-halved"></i>
+
+                        </div>
+
+                        <h3>
+                            Secure Account
+                        </h3>
+
+                        <p>
+                            Your account is protected.
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+                <!-- Quick Profile -->
+
+                <div class="dashboard-section">
+
+                    <div class="section-title">
+
+                        <h3>
+                            Account Overview
+                        </h3>
+
+                        <span class="account-status">
+
+                            <i class="fa-solid fa-circle-check"></i>
+
+                            APPROVED
+
+                        </span>
+
+                    </div>
+
+
+                    <div
+                        class="details-grid"
+                        id="overviewDetails">
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================
+                 PROFILE
+            ====================== -->
+
+            <section
+                id="profileSection"
+                class="user-section"
+                style="display:none;">
+
+                <div class="dashboard-section">
+
+                    <div class="section-title">
+
+                        <h3>
+                            My Profile
+                        </h3>
+
+                    </div>
+
+
+                    <div class="profile-layout">
+
+
+                        <div class="profile-photo-area">
+
+                            <div
+                                class="profile-photo"
+                                id="profileImage">
+
+                                <i class="fa-solid fa-user"></i>
+
+                            </div>
+
+
+                            <h4 id="profileName">
+                                User
+                            </h4>
+
+                            <p id="profileEmail">
+                                email@example.com
+                            </p>
+
+                        </div>
+
+
+                        <div
+                            class="details-grid"
+                            id="profileDetails">
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================
+                 EDIT PROFILE
+            ====================== -->
+
+            <section
+                id="editSection"
+                class="user-section"
+                style="display:none;">
+
+                <div class="dashboard-section">
+
+                    <div class="section-title">
+
+                        <h3>
+                            Edit Profile
+                        </h3>
+
+                    </div>
+
+
+                    <form
+                        class="edit-form"
+                        id="editForm">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="editName"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Mobile Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="editPhone"
+                                maxlength="10"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="editEmail"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Profile Photo
+                            </label>
+
+                            <input
+                                type="file"
+                                id="editPhoto"
+                                accept="image/*">
+
+                        </div>
+
+
+                        <div
+                            class="form-message"
+                            id="editMessage">
+                        </div>
+
+
+                        <div class="form-group full">
+
+                            <button
+                                type="submit"
+                                class="save-btn">
+
+                                <i class="fa-solid fa-floppy-disk"></i>
+
+                                Save Changes
+
+                            </button>
+
+                        </div>
+
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+            <!-- =====================
+                 CHANGE PASSWORD
+            ====================== -->
+
+            <section
+                id="passwordSection"
+                class="user-section"
+                style="display:none;">
+
+                <div class="dashboard-section">
+
+                    <div class="section-title">
+
+                        <h3>
+                            Change Password
+                        </h3>
+
+                    </div>
+
+
+                    <form
+                        class="edit-form"
+                        id="passwordForm">
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Current Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="currentPassword"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                New Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="newPassword"
+                                minlength="6"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label>
+                                Confirm New Password
+                            </label>
+
+                            <input
+                                type="password"
+                                id="confirmNewPassword"
+                                required>
+
+                        </div>
+
+
+                        <div
+                            class="form-message"
+                            id="passwordMessage">
+                        </div>
+
+
+                        <div class="form-group full">
+
+                            <button
+                                type="submit"
+                                class="save-btn">
+
+                                <i class="fa-solid fa-key"></i>
+
+                                Update Password
+
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+    <script>
+
+        /* =========================
+           SESSION CHECK
+        ========================== */
+
+        const session =
+            JSON.parse(
+                sessionStorage.getItem(
+                    "adsUserSession"
+                )
+            );
+
+
+        if (
+            !session ||
+            session.role !== "user"
+        ) {
+
+            window.location.href =
+                "login.html";
+
+        }
+
+
+        /* =========================
+           GET USERS
+        ========================== */
+
+        function getUsers() {
+
+            return JSON.parse(
+                localStorage.getItem(
+                    "adsUsers"
+                )
+            ) || [];
+
+        }
+
+
+        /* =========================
+           SAVE USERS
+        ========================== */
+
+        function saveUsers(users) {
+
+            localStorage.setItem(
+                "adsUsers",
+                JSON.stringify(users)
+            );
+
+        }
+
+
+        /* =========================
+           CURRENT USER
+        ========================== */
+
+        let users = getUsers();
+
+        let currentUser =
+            users.find(
+                user =>
+                    user.id === session.id
+            );
+
+
+        if (!currentUser) {
+
+            sessionStorage.removeItem(
+                "adsUserSession"
+            );
+
+            window.location.href =
+                "login.html";
+
+        }
+
+
+        /* =========================
+           STATUS CHECK
+        ========================== */
+
+        if (
+            currentUser.status !==
+            "approved"
+        ) {
+
+            sessionStorage.removeItem(
+                "adsUserSession"
+            );
+
+            window.location.href =
+                "login.html";
+
+        }
+
+
+        /* =========================
+           LOAD PROFILE
+        ========================== */
+
+        function loadProfile() {
+
+            document.getElementById(
+                "welcomeName"
+            ).textContent =
+                currentUser.name;
+
+
+            document.getElementById(
+                "headerName"
+            ).textContent =
+                currentUser.name;
+
+
+            document.getElementById(
+                "profileName"
+            ).textContent =
+                currentUser.name;
+
+
+            document.getElementById(
+                "profileEmail"
+            ).textContent =
+                currentUser.email;
+
+
+            /* Header Photo */
+
+            const headerAvatar =
+                document.getElementById(
+                    "headerAvatar"
+                );
+
+
+            if (currentUser.photo) {
+
+                headerAvatar.innerHTML =
+
+                    `<img
+                        src="${currentUser.photo}"
+                        alt="Profile">`;
+
+            }
+
+
+            /* Main Profile Photo */
+
+            const profileImage =
+                document.getElementById(
+                    "profileImage"
+                );
+
+
+            if (currentUser.photo) {
+
+                profileImage.innerHTML =
+
+                    `<img
+                        src="${currentUser.photo}"
+                        alt="Profile Photo">`;
+
+            }
+
+
+            /* Profile Details */
+
+            document.getElementById(
+                "profileDetails"
+            ).innerHTML = `
+
+                <div class="detail-item">
+
+                    <span>
+                        Full Name
+                    </span>
+
+                    <strong>
+                        ${escapeHTML(currentUser.name)}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>
+                        Email
+                    </span>
+
+                    <strong>
+                        ${escapeHTML(currentUser.email)}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>
+                        Mobile
+                    </span>
+
+                    <strong>
+                        ${escapeHTML(currentUser.phone)}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>
+                        User ID
+                    </span>
+
+                    <strong>
+                        ${escapeHTML(currentUser.id)}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>
+                        Account Status
+                    </span>
+
+                    <strong>
+                        Approved
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>
+                        Registered On
+                    </span>
+
+                    <strong>
+                        ${formatDate(currentUser.createdAt)}
+                    </strong>
+
+                </div>
+
+            `;
+
+
+            /* Overview */
+
+            document.getElementById(
+                "overviewDetails"
+            ).innerHTML = `
+
+                <div class="detail-item">
+
+                    <span>
+                        Name
+                    </span>
+
+                    <strong>
+                        ${escapeHTML(currentUser.name)}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>
+                        Email
+                    </span>
+
+                    <strong>
+                        ${escapeHTML(currentUser.email)}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>
+                        Mobile
+                    </span>
+
+                    <strong>
+                        ${escapeHTML(currentUser.phone)}
+                    </strong>
+
+                </div>
+
+
+                <div class="detail-item">
+
+                    <span>
+                        User ID
+                    </span>
+
+                    <strong>
+                        ${escapeHTML(currentUser.id)}
+                    </strong>
+
+                </div>
+
+            `;
+
+
+            /* Edit Form */
+
+            document.getElementById(
+                "editName"
+            ).value =
+                currentUser.name;
+
+
+            document.getElementById(
+                "editPhone"
+            ).value =
+                currentUser.phone;
+
+
+            document.getElementById(
+                "editEmail"
+            ).value =
+                currentUser.email;
+
+        }
+
+
+        /* =========================
+           DATE
+        ========================== */
+
+        function formatDate(date) {
+
+            if (!date) {
+                return "-";
+            }
+
+            return new Date(date)
+                .toLocaleDateString(
+                    "en-IN",
+                    {
+                        day: "2-digit",
+                        month: "short",
+                        year: "numeric"
+                    }
+                );
+
+        }
+
+
+        /* =========================
+           HTML ESCAPE
+        ========================== */
+
+        function escapeHTML(value) {
+
+            return String(value)
+                .replace(/&/g,"&amp;")
+                .replace(/</g,"&lt;")
+                .replace(/>/g,"&gt;")
+                .replace(/"/g,"&quot;")
+                .replace(/'/g,"&#039;");
+
+        }
+
+
+        /* =========================
+           EDIT PROFILE
+        ========================== */
+
+        document.getElementById(
+            "editForm"
+        ).addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+
+                const name =
+                    document.getElementById(
+                        "editName"
+                    ).value.trim();
+
+
+                const phone =
+                    document.getElementById(
+                        "editPhone"
+                    ).value.trim();
+
+
+                const email =
+                    document.getElementById(
+                        "editEmail"
+                    ).value.trim();
+
+
+                const photoInput =
+                    document.getElementById(
+                        "editPhoto"
+                    );
+
+
+                const message =
+                    document.getElementById(
+                        "editMessage"
+                    );
+
+
+                if (phone.length !== 10) {
+
+                    message.textContent =
+                        "Please enter a valid 10 digit mobile number.";
+
+                    message.className =
+                        "form-message error";
+
+                    return;
+
+                }
+
+
+                /* Check duplicate email */
+
+                const duplicate =
+                    users.find(
+                        user =>
+                            user.id !== currentUser.id &&
+                            user.email.toLowerCase() ===
+                            email.toLowerCase()
+                    );
+
+
+                if (duplicate) {
+
+                    message.textContent =
+                        "This email is already used by another account.";
+
+                    message.className =
+                        "form-message error";
+
+                    return;
+
+                }
+
+
+                function saveProfile(
+                    photo = currentUser.photo || ""
+                ) {
+
+                    currentUser.name =
+                        name;
+
+                    currentUser.phone =
+                        phone;
+
+                    currentUser.email =
+                        email;
+
+                    currentUser.photo =
+                        photo;
+
+
+                    users =
+                        users.map(
+                            user =>
+                                user.id === currentUser.id
+                                ? currentUser
+                                : user
+                        );
+
+
+                    saveUsers(users);
+
+
+                    message.textContent =
+                        "Profile updated successfully.";
+
+                    message.className =
+                        "form-message success";
+
+
+                    loadProfile();
+
+                }
+
+
+                if (
+                    photoInput.files.length
+                ) {
+
+                    const file =
+                        photoInput.files[0];
+
+
+                    if (
+                        file.size >
+                        2 * 1024 * 1024
+                    ) {
+
+                        message.textContent =
+                            "Photo must be less than 2 MB.";
+
+                        message.className =
+                            "form-message error";
+
+                        return;
+
+                    }
+
+
+                    const reader =
+                        new FileReader();
+
+
+                    reader.onload =
+                        function(event) {
+
+                            saveProfile(
+                                event.target.result
+                            );
+
+                        };
+
+
+                    reader.readAsDataURL(file);
+
+                } else {
+
+                    saveProfile();
+
+                }
+
+            }
+        );
+
+
+        /* =========================
+           CHANGE PASSWORD
+        ========================== */
+
+        document.getElementById(
+            "passwordForm"
+        ).addEventListener(
+            "submit",
+            function(event) {
+
+                event.preventDefault();
+
+
+                const current =
+                    document.getElementById(
+                        "currentPassword"
+                    ).value;
+
+
+                const newPassword =
+                    document.getElementById(
+                        "newPassword"
+                    ).value;
+
+
+                const confirm =
+                    document.getElementById(
+                        "confirmNewPassword"
+                    ).value;
+
+
+                const message =
+                    document.getElementById(
+                        "passwordMessage"
+                    );
+
+
+                if (
+                    current !==
+                    currentUser.password
+                ) {
+
+                    message.textContent =
+                        "Current password is incorrect.";
+
+                    message.className =
+                        "form-message error";
+
+                    return;
+
+                }
+
+
+                if (
+                    newPassword.length < 6
+                ) {
+
+                    message.textContent =
+                        "New password must contain at least 6 characters.";
+
+                    message.className =
+                        "form-message error";
+
+                    return;
+
+                }
+
+
+                if (
+                    newPassword !==
+                    confirm
+                ) {
+
+                    message.textContent =
+                        "New passwords do not match.";
+
+                    message.className =
+                        "form-message error";
+
+                    return;
+
+                }
+
+
+                currentUser.password =
+                    newPassword;
+
+
+                users =
+                    users.map(
+                        user =>
+                            user.id === currentUser.id
+                            ? currentUser
+                            : user
+                    );
+
+
+                saveUsers(users);
+
+
+                document.getElementById(
+                    "passwordForm"
+                ).reset();
+
+
+                message.textContent =
+                    "Password changed successfully.";
+
+                message.className =
+                    "form-message success";
+
+            }
+        );
+
+
+        /* =========================
+           SECTION SWITCH
+        ========================== */
+
+        function showSection(
+            section,
+            button
+        ) {
+
+            document
+                .querySelectorAll(
+                    ".user-section"
+                )
+                .forEach(
+                    item =>
+                        item.style.display =
+                            "none"
+                );
+
+
+            document
+                .querySelectorAll(
+                    ".user-menu button"
+                )
+                .forEach(
+                    item =>
+                        item.classList.remove(
+                            "active"
+                        )
+                );
+
+
+            document.getElementById(
+                section + "Section"
+            ).style.display =
+                "block";
+
+
+            button.classList.add(
+                "active"
+            );
+
+
+            const titles = {
+
+                home:
+                    "User Dashboard",
+
+                profile:
+                    "My Profile",
+
+                edit:
+                    "Edit Profile",
+
+                password:
+                    "Change Password"
+
+            };
+
+
+            document.getElementById(
+                "pageTitle"
+            ).textContent =
+                titles[section];
+
+
+            document.getElementById(
+                "sidebar"
+            ).classList.remove(
+                "show"
+            );
+
+        }
+
+
+        /* =========================
+           MOBILE SIDEBAR
+        ========================== */
+
+        function toggleSidebar() {
+
+            document.getElementById(
+                "sidebar"
+            ).classList.toggle(
+                "show"
+            );
+
+        }
+
+
+        /* =========================
+           LOGOUT
+        ========================== */
+
+        function logoutUser() {
+
+            sessionStorage.removeItem(
+                "adsUserSession"
+            );
+
+            window.location.href =
+                "login.html";
+
+        }
+
+
+        /* =========================
+           START
+        ========================== */
+
+        loadProfile();
+
+    </script>
+
+</body>
+
+</html>

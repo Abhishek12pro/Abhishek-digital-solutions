@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | Abhishek Digital Solutions</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body class="auth-page">
+
+    <!-- Animated Background -->
+    <div class="auth-bg">
+
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </div>
+
+
+    <!-- Register Container -->
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <!-- Logo -->
+            <div class="auth-logo">
+
+                <!-- Apna original logo yahan laga sakte hain -->
+                <!--
+                <img src="images/logo.png"
+                     alt="Abhishek Digital Solutions">
+                -->
+
+                <div class="auth-logo-box">
+                    ADS
+                </div>
+
+            </div>
+
+
+            <!-- Heading -->
+            <div class="auth-heading">
+
+                <h1>Create Account</h1>
+
+                <p>
+                    Register with Abhishek Digital Solutions
+                </p>
+
+            </div>
+
+
+            <!-- Profile Photo -->
+            <div class="profile-upload">
+
+                <div class="profile-preview" id="profilePreview">
+
+                    <i class="fa-solid fa-user"></i>
+
+                </div>
+
+                <label for="profilePhoto" class="upload-btn">
+
+                    <i class="fa-solid fa-camera"></i>
+
+                    Upload Photo
+
+                </label>
+
+                <input
+                    type="file"
+                    id="profilePhoto"
+                    accept="image/*">
+
+            </div>
+
+
+            <!-- Registration Form -->
+            <form id="registerForm">
+
+
+                <!-- Full Name -->
+                <div class="auth-input">
+
+                    <i class="fa-solid fa-user"></i>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        placeholder=" "
+                        required>
+
+                    <label>Full Name</label>
+
+                </div>
+
+
+                <!-- Email -->
+                <div class="auth-input">
+
+                    <i class="fa-solid fa-envelope"></i>
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder=" "
+                        required>
+
+                    <label>Email Address</label>
+
+                </div>
+
+
+                <!-- Mobile -->
+                <div class="auth-input">
+
+                    <i class="fa-solid fa-phone"></i>
+
+                    <input
+                        type="tel"
+                        id="mobile"
+                        maxlength="10"
+                        placeholder=" "
+                        required>
+
+                    <label>Mobile Number</label>
+
+                </div>
+
+
+                <!-- Password -->
+                <div class="auth-input">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder=" "
+                        minlength="6"
+                        required>
+
+                    <label>Password</label>
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        data-target="password">
+
+                        <i class="fa-solid fa-eye"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- Confirm Password -->
+                <div class="auth-input">
+
+                    <i class="fa-solid fa-lock"></i>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder=" "
+                        required>
+
+                    <label>Confirm Password</label>
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        data-target="confirmPassword">
+
+                        <i class="fa-solid fa-eye"></i>
+
+                    </button>
+
+                </div>
+
+
+                <!-- Terms -->
+                <div class="terms">
+
+                    <label>
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            required>
+
+                        <span>
+                            I agree to the
+                            <a href="#">Terms & Conditions</a>
+                        </span>
+
+                    </label>
+
+                </div>
+
+
+                <!-- Register Button -->
+                <button
+                    type="submit"
+                    class="auth-submit">
+
+                    <span>Create Account</span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </button>
+
+
+                <!-- Message -->
+                <div
+                    class="auth-message"
+                    id="registerMessage">
+                </div>
+
+
+            </form>
+
+
+            <!-- Login -->
+            <div class="auth-footer">
+
+                <p>
+                    Already have an account?
+                    <a href="login.html">
+                        Login Now
+                    </a>
+                </p>
+
+            </div>
+
+
+            <!-- Back Home -->
+            <a href="index.html" class="back-home">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+                Back to Website
+
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- Register CSS -->
+    <style>
+
+        /* =====================================
+           AUTH PAGE
+        ===================================== */
+
+        .auth-page {
+            min-height: 100vh;
+            background:
+                linear-gradient(
+                    135deg,
+                    #071d4a,
+                    #123c8c
+                );
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            padding: 40px 20px;
+
+            position: relative;
+            overflow-x: hidden;
+        }
+
+
+        /* =====================================
+           ANIMATED BACKGROUND
+        ===================================== */
+
+        .auth-bg {
+            position: fixed;
+            inset: 0;
+
+            overflow: hidden;
+
+            pointer-events: none;
+        }
+
+
+        .auth-bg span {
+            position: absolute;
+
+            display: block;
+
+            width: 80px;
+            height: 80px;
+
+            border-radius: 50%;
+
+            background:
+                rgba(255, 255, 255, 0.08);
+
+            animation:
+                authFloat 12s linear infinite;
+        }
+
+
+        .auth-bg span:nth-child(1) {
+            left: 10%;
+            top: 20%;
+            width: 120px;
+            height: 120px;
+            animation-duration: 14s;
+        }
+
+
+        .auth-bg span:nth-child(2) {
+            left: 80%;
+            top: 10%;
+            width: 60px;
+            height: 60px;
+            animation-duration: 10s;
+        }
+
+
+        .auth-bg span:nth-child(3) {
+            left: 75%;
+            bottom: 10%;
+            width: 150px;
+            height: 150px;
+            animation-duration: 16s;
+        }
+
+
+        .auth-bg span:nth-child(4) {
+            left: 20%;
+            bottom: 5%;
+            width: 70px;
+            height: 70px;
+            animation-duration: 11s;
+        }
+
+
+        .auth-bg span:nth-child(5) {
+            left: 50%;
+            top: 45%;
+            width: 40px;
+            height: 40px;
+            background: rgba(245, 179, 1, 0.2);
+            animation-duration: 9s;
+        }
+
+
+        @keyframes authFloat {
+
+            0% {
+                transform:
+                    translateY(100vh)
+                    rotate(0deg);
+                opacity: 0;
+            }
+
+            20% {
+                opacity: 1;
+            }
+
+            80% {
+                opacity: 1;
+            }
+
+            100% {
+                transform:
+                    translateY(-150px)
+                    rotate(360deg);
+                opacity: 0;
+            }
+
+        }
+
+
+        /* =====================================
+           CONTAINER
+        ===================================== */
+
+        .auth-container {
+            width: 100%;
+            max-width: 500px;
+
+            position: relative;
+
+            z-index: 5;
+        }
+
+
+        /* =====================================
+           CARD
+        ===================================== */
+
+        .auth-card {
+
+            background:
+                rgba(255, 255, 255, 0.97);
+
+            border-radius: 30px;
+
+            padding: 35px;
+
+            box-shadow:
+                0 30px 80px
+                rgba(0, 0, 0, 0.25);
+
+            animation:
+                authCardIn 0.8s ease;
+
+        }
+
+
+        @keyframes authCardIn {
+
+            from {
+                opacity: 0;
+                transform:
+                    translateY(50px)
+                    scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform:
+                    translateY(0)
+                    scale(1);
+            }
+
+        }
+
+
+        /* =====================================
+           LOGO
+        ===================================== */
+
+        .auth-logo {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+
+        .auth-logo-box {
+
+            width: 70px;
+            height: 70px;
+
+            margin: auto;
+
+            border-radius: 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #123c8c,
+                    #071d4a
+                );
+
+            color: white;
+
+            font-size: 22px;
+            font-weight: 800;
+
+            box-shadow:
+                0 12px 30px
+                rgba(18, 60, 140, 0.25);
+
+            animation:
+                logoAnimation 3s infinite ease-in-out;
+        }
+
+
+        @keyframes logoAnimation {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+
+        }
+
+
+        /* =====================================
+           HEADING
+        ===================================== */
+
+        .auth-heading {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+
+        .auth-heading h1 {
+            font-size: 28px;
+            color: #101828;
+            margin-bottom: 5px;
+        }
+
+
+        .auth-heading p {
+            color: #667085;
+            font-size: 13px;
+        }
+
+
+        /* =====================================
+           PROFILE UPLOAD
+        ===================================== */
+
+        .profile-upload {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+
+        .profile-preview {
+
+            width: 90px;
+            height: 90px;
+
+            border-radius: 50%;
+
+            margin: auto auto 10px;
+
+            background: #edf3ff;
+
+            border:
+                3px solid #123c8c;
+
+            color: #123c8c;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 30px;
+
+            overflow: hidden;
+
+            transition: 0.3s;
+        }
+
+
+        .profile-preview:hover {
+            transform: scale(1.05);
+        }
+
+
+        .profile-preview img {
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+        }
+
+
+        #profilePhoto {
+            display: none;
+        }
+
+
+        .upload-btn {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            color: #123c8c;
+
+            font-size: 12px;
+
+            font-weight: 600;
+
+            cursor: pointer;
+
+            padding: 7px 14px;
+
+            border-radius: 20px;
+
+            background: #edf3ff;
+
+            transition: 0.3s;
+        }
+
+
+        .upload-btn:hover {
+            background: #123c8c;
+            color: white;
+        }
+
+
+        /* =====================================
+           INPUT
+        ===================================== */
+
+        .auth-input {
+
+            position: relative;
+
+            margin-bottom: 20px;
+        }
+
+
+        .auth-input > i {
+
+            position: absolute;
+
+            left: 15px;
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            color: #123c8c;
+
+            font-size: 14px;
+
+            z-index: 2;
+        }
+
+
+        .auth-input input {
+
+            width: 100%;
+
+            height: 54px;
+
+            border:
+                1px solid #e4e9f2;
+
+            border-radius: 12px;
+
+            outline: none;
+
+            padding:
+                18px 45px 5px;
+
+            font-size: 13px;
+
+            background: white;
+
+            transition: 0.3s;
+        }
+
+
+        .auth-input label {
+
+            position: absolute;
+
+            left: 45px;
+            top: 18px;
+
+            color: #667085;
+
+            font-size: 13px;
+
+            pointer-events: none;
+
+            transition: 0.3s;
+
+            background: white;
+
+            padding: 0 4px;
+        }
+
+
+        .auth-input input:focus {
+
+            border-color:
+                #123c8c;
+
+            box-shadow:
+                0 0 0 3px
+                rgba(18, 60, 140, 0.08);
+        }
+
+
+        .auth-input input:focus + label,
+        .auth-input input:not(:placeholder-shown) + label {
+
+            top: -8px;
+
+            font-size: 10px;
+
+            color: #123c8c;
+
+        }
+
+
+        /* =====================================
+           PASSWORD TOGGLE
+        ===================================== */
+
+        .password-toggle {
+
+            position: absolute;
+
+            right: 13px;
+            top: 50%;
+
+            transform:
+                translateY(-50%);
+
+            border: none;
+
+            background: transparent;
+
+            color: #667085;
+
+            font-size: 14px;
+
+        }
+
+
+        .password-toggle:hover {
+            color: #123c8c;
+        }
+
+
+        /* =====================================
+           TERMS
+        ===================================== */
+
+        .terms {
+            margin: 5px 0 20px;
+        }
+
+
+        .terms label {
+
+            display: flex;
+
+            gap: 8px;
+
+            align-items: flex-start;
+
+            font-size: 11px;
+
+            color: #667085;
+
+        }
+
+
+        .terms input {
+            margin-top: 3px;
+        }
+
+
+        .terms a {
+            color: #123c8c;
+            font-weight: 600;
+        }
+
+
+        /* =====================================
+           SUBMIT
+        ===================================== */
+
+        .auth-submit {
+
+            width: 100%;
+
+            border: none;
+
+            padding: 15px;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #123c8c,
+                    #071d4a
+                );
+
+            color: white;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 14px;
+
+            font-weight: 600;
+
+            box-shadow:
+                0 10px 25px
+                rgba(18, 60, 140, 0.25);
+
+            transition: 0.3s;
+        }
+
+
+        .auth-submit:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 15px 30px
+                rgba(18, 60, 140, 0.35);
+
+        }
+
+
+        .auth-submit i {
+            transition: 0.3s;
+        }
+
+
+        .auth-submit:hover i {
+            transform: translateX(5px);
+        }
+
+
+        /* =====================================
+           MESSAGE
+        ===================================== */
+
+        .auth-message {
+
+            text-align: center;
+
+            font-size: 12px;
+
+            margin-top: 15px;
+
+            min-height: 18px;
+
+        }
+
+
+        .auth-message.success {
+            color: #16803c;
+        }
+
+
+        .auth-message.error {
+            color: #d92d20;
+        }
+
+
+        /* =====================================
+           FOOTER
+        ===================================== */
+
+        .auth-footer {
+
+            text-align: center;
+
+            margin-top: 25px;
+
+            padding-top: 20px;
+
+            border-top:
+                1px solid #e4e9f2;
+        }
+
+
+        .auth-footer p {
+
+            font-size: 12px;
+
+            color: #667085;
+
+        }
+
+
+        .auth-footer a {
+
+            color: #123c8c;
+
+            font-weight: 700;
+
+        }
+
+
+        .back-home {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 7px;
+
+            margin-top: 18px;
+
+            color: #667085;
+
+            font-size: 11px;
+
+        }
+
+
+        .back-home:hover {
+            color: #123c8c;
+        }
+
+
+        /* =====================================
+           MOBILE
+        ===================================== */
+
+        @media (max-width: 520px) {
+
+            .auth-page {
+                padding: 20px 12px;
+            }
+
+            .auth-card {
+                padding: 25px 18px;
+                border-radius: 22px;
+            }
+
+            .auth-heading h1 {
+                font-size: 24px;
+            }
+
+            .profile-preview {
+                width: 80px;
+                height: 80px;
+            }
+
+        }
+
+    </style>
+
+
+    <!-- Register JavaScript -->
+    <script>
+
+        /* =====================================
+           PHOTO PREVIEW
+        ===================================== */
+
+        const profilePhoto =
+            document.getElementById("profilePhoto");
+
+        const profilePreview =
+            document.getElementById("profilePreview");
+
+
+        profilePhoto.addEventListener(
+            "change",
+            function () {
+
+                const file =
+                    this.files[0];
+
+                if (!file) {
+                    return;
+                }
+
+
+                if (!file.type.startsWith("image/")) {
+
+                    alert(
+                        "Please select a valid image."
+                    );
+
+                    this.value = "";
+
+                    return;
+                }
+
+
+                if (file.size > 2 * 1024 * 1024) {
+
+                    alert(
+                        "Photo size must be less than 2 MB."
+                    );
+
+                    this.value = "";
+
+                    return;
+                }
+
+
+                const reader =
+                    new FileReader();
+
+
+                reader.onload =
+                    function (event) {
+
+                        profilePreview.innerHTML =
+                            `<img src="${event.target.result}"
+                                  alt="Profile Photo">`;
+
+                    };
+
+
+                reader.readAsDataURL(file);
+
+            }
+        );
+
+
+        /* =====================================
+           PASSWORD SHOW / HIDE
+        ===================================== */
+
+        const passwordButtons =
+            document.querySelectorAll(
+                ".password-toggle"
+            );
+
+
+        passwordButtons.forEach(
+            function (button) {
+
+                button.addEventListener(
+                    "click",
+                    function () {
+
+                        const targetId =
+                            this.dataset.target;
+
+                        const input =
+                            document.getElementById(
+                                targetId
+                            );
+
+                        const icon =
+                            this.querySelector("i");
+
+
+                        if (input.type === "password") {
+
+                            input.type = "text";
+
+                            icon.classList.remove(
+                                "fa-eye"
+                            );
+
+                            icon.classList.add(
+                                "fa-eye-slash"
+                            );
+
+                        } else {
+
+                            input.type = "password";
+
+                            icon.classList.remove(
+                                "fa-eye-slash"
+                            );
+
+                            icon.classList.add(
+                                "fa-eye"
+                            );
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+        /* =====================================
+           MOBILE NUMBER
+        ===================================== */
+
+        const mobile =
+            document.getElementById("mobile");
+
+
+        mobile.addEventListener(
+            "input",
+            function () {
+
+                this.value =
+                    this.value.replace(
+                        /[^0-9]/g,
+                        ""
+                    );
+
+            }
+        );
+
+
+        /* =====================================
+           REGISTRATION
+        ===================================== */
+
+        const registerForm =
+            document.getElementById(
+                "registerForm"
+            );
+
+
+        registerForm.addEventListener(
+            "submit",
+            function (event) {
+
+                event.preventDefault();
+
+
+                const name =
+                    document.getElementById(
+                        "fullName"
+                    ).value.trim();
+
+
+                const email =
+                    document.getElementById(
+                        "email"
+                    ).value.trim();
+
+
+                const phone =
+                    document.getElementById(
+                        "mobile"
+                    ).value.trim();
+
+
+                const password =
+                    document.getElementById(
+                        "password"
+                    ).value;
+
+
+                const confirmPassword =
+                    document.getElementById(
+                        "confirmPassword"
+                    ).value;
+
+
+                const terms =
+                    document.getElementById(
+                        "terms"
+                    ).checked;
+
+
+                const message =
+                    document.getElementById(
+                        "registerMessage"
+                    );
+
+
+                /* Password Check */
+
+                if (password.length < 6) {
+
+                    message.textContent =
+                        "Password must contain at least 6 characters.";
+
+                    message.className =
+                        "auth-message error";
+
+                    return;
+                }
+
+
+                /* Confirm Password */
+
+                if (password !== confirmPassword) {
+
+                    message.textContent =
+                        "Passwords do not match.";
+
+                    message.className =
+                        "auth-message error";
+
+                    return;
+                }
+
+
+                /* Mobile */
+
+                if (phone.length !== 10) {
+
+                    message.textContent =
+                        "Please enter a valid 10 digit mobile number.";
+
+                    message.className =
+                        "auth-message error";
+
+                    return;
+                }
+
+
+                /* Terms */
+
+                if (!terms) {
+
+                    message.textContent =
+                        "Please accept Terms & Conditions.";
+
+                    message.className =
+                        "auth-message error";
+
+                    return;
+                }
+
+
+                /*
+                    TEMPORARY FRONT-END REGISTRATION
+
+                    Real admin approval system
+                    will be connected later.
+                */
+
+                let users =
+                    JSON.parse(
+                        localStorage.getItem(
+                            "adsUsers"
+                        )
+                    ) || [];
+
+
+                /* Check Existing Email */
+
+                const existingUser =
+                    users.find(
+                        user =>
+                            user.email.toLowerCase() ===
+                            email.toLowerCase()
+                    );
+
+
+                if (existingUser) {
+
+                    message.textContent =
+                        "This email is already registered.";
+
+                    message.className =
+                        "auth-message error";
+
+                    return;
+                }
+
+
+                /* Photo */
+
+                let photo = "";
+
+                if (profilePhoto.files[0]) {
+
+                    const reader =
+                        new FileReader();
+
+
+                    reader.onload =
+                        function (event) {
+
+                            photo =
+                                event.target.result;
+
+                            saveUser();
+
+                        };
+
+
+                    reader.readAsDataURL(
+                        profilePhoto.files[0]
+                    );
+
+                } else {
+
+                    saveUser();
+
+                }
+
+
+                function saveUser() {
+
+                    const newUser = {
+
+                        id:
+                            "ADS" +
+                            Date.now(),
+
+                        name: name,
+
+                        email: email,
+
+                        phone: phone,
+
+                        password: password,
+
+                        photo: photo,
+
+                        status: "pending",
+
+                        role: "user",
+
+                        createdAt:
+                            new Date().toISOString()
+
+                    };
+
+
+                    users.push(newUser);
+
+
+                    localStorage.setItem(
+                        "adsUsers",
+                        JSON.stringify(users)
+                    );
+
+
+                    message.textContent =
+                        "Registration successful! Your account is pending admin approval.";
+
+                    message.className =
+                        "auth-message success";
+
+
+                    registerForm.reset();
+
+
+                    profilePreview.innerHTML =
+                        '<i class="fa-solid fa-user"></i>';
+
+
+                    setTimeout(
+                        function () {
+
+                            window.location.href =
+                                "login.html";
+
+                        },
+                        2500
+                    );
+
+                }
+
+            }
+        );
+
+    </script>
+
+</body>
+
+</html>
